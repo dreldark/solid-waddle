@@ -20,4 +20,4 @@ async def process(req: Req):
 
 @app.post("/pipeline")
 async def pipeline(req: Req):
-    return await process(req)
+    return await process(req)# test Sat Nov 28 14:20:20 CUT 2026
