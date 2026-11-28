@@ -1,11 +1,22 @@
 name: Deploy
-on: { push: { branches: [main] } }
+on:
+  push:
+    branches: [main]
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Deploy via SSH
+      - name: Deploy to server
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: 153.92.223.34
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "app.py, requirements.txt"
+          target: /opt/yourapp/
+
+      - name: Restart service
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: 153.92.223.34
