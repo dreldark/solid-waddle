@@ -7,7 +7,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to server
+      - name: Deploy files to server
         uses: appleboy/scp-action@v0.1.4
         with:
           host: 153.92.223.34
@@ -24,8 +24,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             cd /opt/yourapp
-            git pull origin main 2>&1 || echo "git pull failed"
-            source venv/bin/activate 2>&1 || echo "venv not found"
-            pip install -r requirements.txt 2>&1 || echo "pip install failed"
+            . venv/bin/activate
+            pip install -r requirements.txt -q
             systemctl restart yourapp
             systemctl is-active yourapp
